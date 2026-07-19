@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEMESTOCK — Hold. Earn. Own.</title>
+  <meta name="description" content="Meme Stock (MEMESTOCK) — Real stocks for holders. Diamond-hand dividends on Robinhood Chain. Hold. Earn. Own." />
+  <link rel="icon" href="assets/logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Magical cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <canvas id="cursorTrail"></canvas>
+  <canvas id="particles"></canvas>
+
+  <!-- Magical orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav-brand">
+      <img src="assets/logo.png" alt="MEMESTOCK" class="nav-logo" />
+      <span>MEMESTOCK</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#vault">Vault</a>
+      <a href="#tokenomics">Tokenomics</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#community">Community</a>
+    </nav>
+    <a href="https://app.uniswap.org/swap?chain=robinhood&inputCurrency=NATIVE&outputCurrency=0x4c2d4ecaa4fcfffcd8da40533a0a1aed8a3c4157" class="btn btn-primary nav-cta" target="_blank" rel="noopener">Buy Now</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#vault">Vault</a>
+    <a href="#tokenomics">Tokenomics</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#community">Community</a>
+    <a href="https://app.uniswap.org/swap?chain=robinhood&inputCurrency=NATIVE&outputCurrency=0x4c2d4ecaa4fcfffcd8da40533a0a1aed8a3c4157" class="btn btn-primary" target="_blank" rel="noopener">Buy Now</a>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero-glow"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Built on Robinhood Chain
+          </div>
+          <h1>
+            <span class="lime">MEME</span>STOCK
+          </h1>
+          <p class="hero-tagline">HOLD. EARN. OWN.</p>
+          <p class="hero-sub">
+            Real stocks for holders. Trade the meme. Earn diamond-hand dividends
+            routed into real-world tokenized stock assets.
+          </p>
+          <div class="hero-actions">
+            <a href="https://app.uniswap.org/swap?chain=robinhood&inputCurrency=NATIVE&outputCurrency=0x4c2d4ecaa4fcfffcd8da40533a0a1aed8a3c4157" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+              <span>Buy MEMESTOCK</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#vault" class="btn btn-ghost btn-lg">How Vault Works</a>
+          </div>
+          <div class="contract-box">
+            <span class="contract-label">Contract</span>
+            <code id="contractAddr">0x4c2d4ecaa4fcfffcd8da40533a0a1aed8a3c4157</code>
+            <button class="copy-btn" id="copyBtn" type="button" aria-label="Copy address">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-value">RWA</span>
+              <span class="stat-label">Stock Vault</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">1–6h</span>
+              <span class="stat-label">Dividend Drops</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">Low Risk</span>
+              <span class="stat-label">Stocks Mode</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="hero-orb-ring"></div>
+          <div class="hero-mascot-wrap">
+            <img src="assets/hero.jpg" alt="MEMESTOCK mascot" class="hero-mascot float" />
+            <div class="mascot-shadow"></div>
+          </div>
+          <div class="floating-chip chip-1">💎 Diamond Hands</div>
+          <div class="floating-chip chip-2">📈 Real Stocks</div>
+          <div class="floating-chip chip-3">🧺 Basket Dividends</div>
+        </div>
+      </div>
+      <div class="scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>HOLD</span><span class="dot">●</span>
+        <span>EARN</span><span class="dot">●</span>
+        <span>OWN</span><span class="dot">●</span>
+        <span>REAL STOCKS</span><span class="dot">●</span>
+        <span>DIAMOND HANDS</span><span class="dot">●</span>
+        <span>RWA DIVIDENDS</span><span class="dot">●</span>
+        <span>ROBINHOOD CHAIN</span><span class="dot">●</span>
+        <span>MEMESTOCK</span><span class="dot">●</span>
+        <span>HOLD</span><span class="dot">●</span>
+        <span>EARN</span><span class="dot">●</span>
+        <span>OWN</span><span class="dot">●</span>
+        <span>REAL STOCKS</span><span class="dot">●</span>
+        <span>DIAMOND HANDS</span><span class="dot">●</span>
+        <span>RWA DIVIDENDS</span><span class="dot">●</span>
+        <span>ROBINHOOD CHAIN</span><span class="dot">●</span>
+        <span>MEMESTOCK</span><span class="dot">●</span>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">The Narrative</span>
+          <h2>Meme culture meets <span class="lime">real ownership</span></h2>
+          <p class="section-lead">
+            MEMESTOCK is the meme that pays you in actual stocks. Built for retail degens who want more than vibes —
+            tax fees route into a Stocks Vault that accumulates real-world assets for holders.
+          </p>
+        </div>
+        <div class="about-grid">
+          <div class="about-card reveal">
+            <div class="about-icon">😎</div>
+            <h3>Meme Culture</h3>
+            <p>Deal-with-it energy. Rainbow ring. Zero boring finance cosplay — pure meme stock swagger on-chain.</p>
+          </div>
+          <div class="about-card reveal">
+            <div class="about-icon">📊</div>
+            <h3>Stock Rewards</h3>
+            <p>Transaction taxes feed the Stocks Vault. Holders earn diamond-hand dividends backed by tokenized stocks.</p>
+          </div>
+          <div class="about-card reveal">
+            <div class="about-icon">🛒</div>
+            <h3>Retail Friendly</h3>
+            <p>No hedge-fund gatekeeping. If you can buy a meme, you can own a slice of real stock exposure.</p>
+          </div>
+        </div>
+        <div class="banner-wrap reveal">
+          <img src="assets/header.jpg" alt="MEMESTOCK — Hold. Earn. Own. Real stocks for holders." class="banner-img" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Vault -->
+    <section class="section vault" id="vault">
+      <div class="container">
+        <div class="vault-layout">
+          <div class="vault-copy reveal">
+            <span class="eyebrow">Stocks Vault · Low Risk</span>
+            <h2>Tax → Vault → <span class="lime">Real stocks</span></h2>
+            <p>
+              Routed tax fees from every trade flow through the Stocks Vault to accumulate real-world assets.
+              Your bags don’t just moon — they work.
+            </p>
+            <ul class="vault-list">
+              <li>
+                <strong>Diamond-hand dividends</strong>
+                <span>Randomly distributes 1%–100% of pending rewards every 1–6 hours to reward long-term holders.</span>
+              </li>
+              <li>
+                <strong>BASKET certificates</strong>
+                <span>BASKET is the vault’s dividend certificate — ownership of a basket of real tokenized-stock assets. Claim and convert into underlying stocks at the current rate.</span>
+              </li>
+              <li>
+                <strong>Holder threshold</strong>
+                <span>Hold at least <em>10,004 MEMESTOCK</em> to qualify for RWA dividends. The more diamond hands hold, the more dividends they earn.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="vault-panel reveal">
+            <div class="glass-card vault-card">
+              <div class="vault-card-head">
+                <img src="assets/logo.png" alt="" class="vault-logo" />
+                <div>
+                  <h3>MEMESTOCK Vault</h3>
+                  <span class="pill">Stocks · Low Risk</span>
+                </div>
+              </div>
+              <div class="vault-rows">
+                <div class="vault-row">
+                  <span>Mode</span>
+                  <strong>Diamond-hand dividends</strong>
+                </div>
+                <div class="vault-row">
+                  <span>Reward window</span>
+                  <strong>Every 1–6 hours</strong>
+                </div>
+                <div class="vault-row">
+                  <span>Payout range</span>
+                  <strong>1% – 100% pending</strong>
+                </div>
+                <div class="vault-row">
+                  <span>Min hold for RWA</span>
+                  <strong>10,004 MEMESTOCK</strong>
+                </div>
+                <div class="vault-row">
+                  <span>Basket symbol</span>
+                  <strong>MEMESTOCK</strong>
+                </div>
+                <div class="vault-row">
+                  <span>Chain</span>
+                  <strong>Robinhood Chain</strong>
+                </div>
+              </div>
+              <a href="https://app.uniswap.org/swap?chain=robinhood&inputCurrency=NATIVE&outputCurrency=0x4c2d4ecaa4fcfffcd8da40533a0a1aed8a3c4157" class="btn btn-primary btn-block" target="_blank" rel="noopener">Buy Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section how" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Playbook</span>
+          <h2>Three steps to <span class="lime">ownership</span></h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-num">01</div>
+            <h3>Buy the meme</h3>
+            <p>Grab MEMESTOCK on Robinhood Chain. Flex the rainbow ring. Enter the ecosystem.</p>
+          </div>
+          <div class="step-line"></div>
+          <div class="step reveal">
+            <div class="step-num">02</div>
+            <h3>Hold diamond hands</h3>
+            <p>Keep at least 10,004 tokens. Taxes from the market feed the Stocks Vault for you.</p>
+          </div>
+          <div class="step-line"></div>
+          <div class="step reveal">
+            <div class="step-num">03</div>
+            <h3>Earn real stocks</h3>
+            <p>Claim BASKET dividends and convert into underlying tokenized stock assets. Own.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tokenomics -->
+    <section class="section tokenomics" id="tokenomics">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Token</span>
+          <h2><span class="lime">MEMESTOCK</span> specs</h2>
+        </div>
+        <div class="token-grid">
+          <div class="glass-card token-card reveal">
+            <span class="token-label">Name</span>
+            <strong>Meme Stock</strong>
+          </div>
+          <div class="glass-card token-card reveal">
+            <span class="token-label">Symbol</span>
+            <strong>$MEMESTOCK</strong>
+          </div>
+          <div class="glass-card token-card reveal">
+            <span class="token-label">Contract</span>
+            <strong class="mono">0x4c2d4ecaa4fcfffcd8da40533a0a1aed8a3c4157</strong>
+          </div>
+          <div class="glass-card token-card reveal">
+            <span class="token-label">Network</span>
+            <strong>Robinhood Chain</strong>
+          </div>
+          <div class="glass-card token-card reveal">
+            <span class="token-label">Vault type</span>
+            <strong>Stocks (Low Risk)</strong>
+          </div>
+          <div class="glass-card token-card reveal">
+            <span class="token-label">Dividends</span>
+            <strong>Diamond Hands + RWA</strong>
+          </div>
+        </div>
+        <div class="token-banner reveal">
+          <img src="assets/banner.jpg" alt="MEMESTOCK chart banner" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section gallery" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Gallery</span>
+          <h2>The <span class="lime">meme stock</span> universe</h2>
+          <p class="section-lead">Twelve scenes. One mascot. Infinite diamond-hand energy.</p>
+        </div>
+        <div class="gallery-grid">
+          <button class="gallery-item reveal" data-src="assets/gallery/gallery-1.jpg" data-caption="Trading floor energy">
+            <img src="assets/gallery/gallery-1.jpg" alt="MEMESTOCK gallery 1" loading="lazy" />
+            <div class="gallery-overlay"><span>View</span></div>
+          </button>
+          <button class="gallery-item reveal" data-src="assets/gallery/gallery-2.jpg" data-caption="Diamond hands">
+            <img src="assets/gallery/gallery-2.jpg" alt="MEMESTOCK gallery 2" loading="lazy" />
+            <div class="gallery-overlay"><span>View</span></div>
+          </button>
+          <button class="gallery-item reveal" data-src="assets/gallery/gallery-3.jpg" data-caption="Vault treasures">
+            <img src="assets/gallery/gallery-3.jpg" alt="MEMESTOCK gallery 3" loading="lazy" />
+            <div class="gallery-overlay"><span>View</span></div>
+          </button>
+          <button class="gallery-item reveal" data-src="assets/gallery/gallery-4.jpg" data-caption="Candlestick surf">
+            <img src="assets/gallery/gallery-4.jpg" alt="MEMESTOCK gallery 4" loading="lazy" />
+            <div class="gallery-overlay"><span>View</span></div>
+          </button>
+          <button class="gallery-item reveal" data-src="assets/gallery/gallery-5.jpg" data-caption="Bull run">
+            <img src="assets/gallery/gallery-5.jpg" alt="MEMESTOCK gallery 5" loading="lazy" />
+            <div class="gallery-overlay"><span>View</span></div>
+          </button>
+          <button class="gallery-item reveal" data-src="assets/gallery/gallery-6.jpg" data-caption="Dividend rain">
+            <img src="assets/gallery/gallery-6.jpg" alt="MEMESTOCK gallery 6" loading="lazy" />
+            <div class="gallery-overlay"><span>View</span></div>
+          </button>
+          <button class="gallery-item reveal" data-src="assets/gallery/gallery-7.jpg" data-caption="Robin Hood mode">
+            <img src="assets/gallery/gallery-7.jpg" alt="MEMESTOCK gallery 7" loading="lazy" />
+            <div class="gallery-overlay"><span>View</span></div>
+          </button>
+          <button class="gallery-item reveal" data-src="assets/gallery/gallery-8.jpg" data-caption="To the moon">
+            <img src="assets/gallery/gallery-8.jpg" alt="MEMESTOCK gallery 8" loading="lazy" />
+            <div class="gallery-overlay"><span>View</span></div>
+          </button>
+          <button class="gallery-item reveal" data-src="assets/gallery/gallery-9.jpg" data-caption="Retail friendly">
+            <img src="assets/gallery/gallery-9.jpg" alt="MEMESTOCK gallery 9" loading="lazy" />
+            <div class="gallery-overlay"><span>View</span></div>
+          </button>
+          <button class="gallery-item reveal" data-src="assets/gallery/gallery-10.jpg" data-caption="Basket stacking">
+            <img src="assets/gallery/gallery-10.jpg" alt="MEMESTOCK gallery 10" loading="lazy" />
+            <div class="gallery-overlay"><span>View</span></div>
+          </button>
+          <button class="gallery-item reveal" data-src="assets/gallery/gallery-11.jpg" data-caption="Portfolio glow">
+            <img src="assets/gallery/gallery-11.jpg" alt="MEMESTOCK gallery 11" loading="lazy" />
+            <div class="gallery-overlay"><span>View</span></div>
+          </button>
+          <button class="gallery-item reveal" data-src="assets/gallery/gallery-12.jpg" data-caption="Victory mode">
+            <img src="assets/gallery/gallery-12.jpg" alt="MEMESTOCK gallery 12" loading="lazy" />
+            <div class="gallery-overlay"><span>View</span></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community -->
+    <section class="section community" id="community">
+      <div class="container">
+        <div class="community-card glass-card reveal">
+          <img src="assets/logo.png" alt="" class="community-logo float" />
+          <h2>Join the <span class="lime">hood</span></h2>
+          <p>Follow the memes. Catch the drops. Diamond hands only.</p>
+          <div class="social-row">
+            <a href="https://twitter.com/memestock_hood" class="social-btn" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg>
+              <span>@memestock_hood</span>
+            </a>
+            <a href="https://t.me/memestock_hood" class="social-btn" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.05-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              <span>@memestock_hood</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="MEMESTOCK" />
+        <div>
+          <strong>MEMESTOCK</strong>
+          <span>Meme Stock · Robinhood Chain</span>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        MEMESTOCK is a meme token with experimental RWA vault mechanics. Not financial advice.
+        Crypto is volatile — only risk what you can afford to lose. DYOR.
+      </p>
+      <p class="footer-copy">© 2026 Meme Stock · $MEMESTOCK</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <img id="lightboxImg" alt="" />
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <div class="toast" id="toast">Address copied!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
